@@ -6,6 +6,18 @@
   <meta name="description" content="KnitNote 編織計數、織圖、日記與毛線管理工具。">
   <title>KnitNote — 專心編織，簡單記錄</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .chart-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1.1rem 0; }
+    .chart-example figure { margin: 0; min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+    .chart-example figcaption { margin-bottom: .65rem; font-weight: 750; }
+    .chart-example pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: .92rem/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .chart-example table { width: min(100%, 17rem); border-collapse: collapse; table-layout: fixed; color: var(--ink); }
+    .chart-example th { width: 3.1em; padding-inline-start: .35rem; font-size: .82rem; white-space: nowrap; }
+    .chart-example td { height: 1.8em; border: 1px solid #bfb5d0; text-align: center; font: 1.06rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .chart-example .current td { background: var(--lavender); }
+    .chart-legend { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) { .chart-example { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容／Skip to content</a>
@@ -18,13 +30,44 @@
     </ul></nav>
   </header>
   <main id="main">
-    <section class="hero"><p class="lead"><strong>1.8.0 已發布／1.8.0 is now available.</strong> 本頁說明 1.8.0 的變更；更新至該版本後才適用。／This page describes the changes in 1.8.0, which apply after you update to that version.</p>
+    <section class="hero">
+      <p class="lead"><strong>iPhone 與 iPad 新功能：離線轉織圖</strong> · <a href="#offline-chart">看轉換範例</a><br><span lang="en">New in 1.11.0: <a href="#offline-chart-en">Offline Chart on iPhone and iPad</a></span></p>
       <p class="eyebrow">iPhone · iPad · Apple Watch · Mac</p>
       <h1>專心編織，簡單記錄。</h1>
       <p class="lead">六組自訂計數器、清楚的織圖閱讀、編織日記、毛線庫與實用計算工具，陪你從第一針一路織到完成。</p>
       <div class="actions">
         <a class="button" href="support.html">查看使用支援</a>
         <a class="button secondary" href="#english">Read in English</a>
+      </div>
+    </section>
+    <section id="offline-chart" class="language-section" aria-labelledby="offline-chart-title">
+      <p class="eyebrow">KnitNote 1.11.0 · iPhone · iPad</p>
+      <h2 id="offline-chart-title">把看不慣的英文編織指令，轉成記號圖</h2>
+      <p>在可選取文字的 PDF 裡框選同一欄的完整指令，KnitNote 就能在裝置上轉成記號圖。可以跟著記號圖一行一行織，需要時再回看那一行的原文。</p>
+      <div class="chart-example">
+        <figure><figcaption>框選前：PDF 內的英文指令 <span lang="en">／Before</span></figcaption>
+          <pre lang="en"><code>Row 1 RS: p1, yo, k2tog, k1, ssk, yo
+Row 2 WS: p5, k1
+Row 3 RS: p1, k2tog, yo, k1, yo, ssk
+Row 4 WS: p6</code></pre>
+        </figure>
+        <figure><figcaption>轉換後：從第 1 行開始讀 <span lang="en">／After</span></figcaption>
+          <table aria-label="六針四行記號圖／Six-stitch, four-row chart"><tbody>
+            <tr><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><th scope="row">4 →</th></tr>
+            <tr><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="下針 / Knit">│</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="上針 / Purl">－</td><th scope="row">← 3</th></tr>
+            <tr><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="上針 / Purl">－</td><th scope="row">2 →</th></tr>
+            <tr class="current"><td aria-label="掛針 / Yarn over">○</td><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="下針 / Knit">│</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="上針 / Purl">－</td><th scope="row">← 1</th></tr>
+          </tbody></table>
+          <p class="chart-legend">│ 下針 · － 上針 · ○ 掛針 · ／ 右上二併一 · ＼ 左上二併一<br><span lang="en">Knit · purl · yarn over · right decrease · left decrease</span></p>
+        </figure>
+      </div>
+      <p>這是自製的六針、四行片織示範。打開 PDF，在 iPhone 點「更多」→「離線轉織圖」，iPad 可用閱讀工具列。點「框選範圍」後框選完整指令；此範例選「片織」、輸入 6 針，再點「預覽織圖」。</p>
+      <p>適用於支援的英文指令。掃描檔、照片及未支援的寫法無法轉換。轉換不需上傳 PDF，也不使用外部 AI。</p>
+      <div class="actions"><a class="button" href="https://apps.apple.com/tw/app/knitnote/id6793023054">在 App Store 查看 KnitNote</a></div>
+      <div id="offline-chart-en" lang="en">
+        <h3>Turn English PDF instructions into an offline chart</h3>
+        <p>Open a PDF with selectable text. On iPhone choose More → Offline Chart; on iPad use the reader toolbar. Choose Select area and box complete rows within one column. For this original sample, choose Flat and enter 6 starting stitches, then choose Preview chart. Follow one row at a time and check the source text whenever needed.</p>
+        <p>Works with supported English notation. Scans, photos, and unsupported instructions are not converted. Your PDF stays on the device for conversion; no external AI is used. <a href="https://apps.apple.com/us/app/knitnote-row-counter-pdf/id6793023054">View KnitNote on the App Store</a>.</p>
       </div>
     </section>
     <section aria-labelledby="features-zh">

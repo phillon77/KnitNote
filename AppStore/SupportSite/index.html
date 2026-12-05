@@ -14,7 +14,8 @@
     .chart-example table { width: min(100%, 17rem); border-collapse: collapse; table-layout: fixed; color: var(--ink); }
     .chart-example th { width: 3.1em; padding-inline-start: .35rem; font-size: .82rem; white-space: nowrap; }
     .chart-example td { height: 1.8em; border: 1px solid #bfb5d0; text-align: center; font: 1.06rem ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .chart-example .current td { background: var(--lavender); }
+    .chart-example .chart-gutter { width: 2.5rem; border: 0; background: transparent; }
+    .chart-example .current td:not(.chart-gutter) { background: var(--lavender); }
     .chart-legend { color: var(--muted); font-size: .9rem; }
     @media (max-width: 760px) { .chart-example { grid-template-columns: minmax(0, 1fr); } }
   </style>
@@ -53,10 +54,10 @@ Row 4 WS: p6</code></pre>
         </figure>
         <figure><figcaption>轉換後：從第 1 行開始讀 <span lang="en">／After</span></figcaption>
           <table aria-label="六針四行記號圖／Six-stitch, four-row chart"><tbody>
-            <tr><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><th scope="row">4 →</th></tr>
-            <tr><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="下針 / Knit">│</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="上針 / Purl">－</td><th scope="row">← 3</th></tr>
-            <tr><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="上針 / Purl">－</td><th scope="row">2 →</th></tr>
-            <tr class="current"><td aria-label="掛針 / Yarn over">○</td><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="下針 / Knit">│</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="上針 / Purl">－</td><th scope="row">← 1</th></tr>
+            <tr><th scope="row">4 →</th><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td class="chart-gutter" aria-hidden="true"></td></tr>
+            <tr><td class="chart-gutter" aria-hidden="true"></td><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="下針 / Knit">│</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="上針 / Purl">－</td><th scope="row">← 3</th></tr>
+            <tr><th scope="row">2 →</th><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="下針 / Knit">│</td><td aria-label="上針 / Purl">－</td><td class="chart-gutter" aria-hidden="true"></td></tr>
+            <tr class="current"><td class="chart-gutter" aria-hidden="true"></td><td aria-label="掛針 / Yarn over">○</td><td aria-label="左上二併一 / Left-leaning decrease">＼</td><td aria-label="下針 / Knit">│</td><td aria-label="右上二併一 / Right-leaning decrease">／</td><td aria-label="掛針 / Yarn over">○</td><td aria-label="上針 / Purl">－</td><th scope="row">← 1</th></tr>
           </tbody></table>
           <p class="chart-legend">│ 下針 · － 上針 · ○ 掛針 · ／ 右上二併一 · ＼ 左上二併一<br><span lang="en">Knit · purl · yarn over · right decrease · left decrease</span></p>
         </figure>
